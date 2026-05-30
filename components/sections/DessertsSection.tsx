@@ -20,7 +20,7 @@ const desserts = [
   {
     title: "Birthday Desserts",
     description: "Custom-themed sweets that make every birthday feel extraordinary.",
-    image: "/images/sia.sweet_la_1761457220_3751697546117825708_72979488630.jpg",
+    image: "/images/sia.sweet_la_1750921880_3663320707011148617_72979488630.jpg",
     tag: "Custom",
   },
   {

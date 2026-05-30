@@ -4,16 +4,8 @@ import { motion } from "framer-motion";
 import { fadeUp, stagger, viewportConfig } from "@/lib/animations";
 
 const flavors = [
-  "Strawberry",
-  "Pistachio",
-  "Mango",
-  "Chocolate",
-  "Vanilla",
-  "Raspberry",
-  "Matcha",
-  "Caramel",
-  "Lemon",
-  "Tiramisu",
+  "Strawberry", "Pistachio", "Mango", "Chocolate",
+  "Vanilla", "Raspberry", "Matcha", "Caramel", "Lemon", "Tiramisu",
 ];
 
 const occasions = [
@@ -31,42 +23,37 @@ export default function FlavorsSection() {
   return (
     <section
       id="flavors"
-      style={{
-        backgroundColor: "#EDD5C8",
-        padding: "8rem 2rem",
-        position: "relative",
-        overflow: "hidden",
-      }}
+      className="py-20 md:py-32 relative overflow-hidden"
+      style={{ backgroundColor: "#EDD5C8" }}
     >
-      {/* Soft background blob */}
+      {/* Background blob */}
       <div
+        className="absolute pointer-events-none"
         style={{
-          position: "absolute",
           top: "20%",
           right: "-10%",
-          width: "400px",
-          height: "400px",
+          width: "min(400px, 80vw)",
+          height: "min(400px, 80vw)",
           borderRadius: "50%",
           background: "radial-gradient(circle, rgba(250,246,241,0.4) 0%, transparent 70%)",
           filter: "blur(60px)",
-          pointerEvents: "none",
         }}
       />
 
-      <div style={{ maxWidth: "1100px", margin: "0 auto", position: "relative" }}>
+      <div className="max-w-[1100px] mx-auto px-5 sm:px-8 relative">
         {/* Header */}
         <motion.div
           variants={{ animate: { transition: { staggerChildren: 0.12 } } }}
           initial="initial"
           whileInView="animate"
           viewport={viewportConfig}
-          style={{ textAlign: "center", marginBottom: "4rem" }}
+          className="text-center mb-12 md:mb-16"
         >
           <motion.p
             variants={fadeUp}
             style={{
               fontFamily: "var(--font-dm-sans), sans-serif",
-              fontSize: "0.75rem",
+              fontSize: "0.72rem",
               fontWeight: 500,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
@@ -80,7 +67,7 @@ export default function FlavorsSection() {
             variants={fadeUp}
             style={{
               fontFamily: "var(--font-cormorant), Georgia, serif",
-              fontSize: "clamp(2.2rem, 4vw, 3.5rem)",
+              fontSize: "clamp(2rem, 6vw, 3.5rem)",
               fontWeight: 600,
               color: "#3D1F1A",
               marginBottom: "1rem",
@@ -88,18 +75,12 @@ export default function FlavorsSection() {
           >
             Every <em style={{ fontStyle: "italic", color: "#7A3D30" }}>occasion</em> deserves something sweet
           </motion.h2>
-          <motion.div variants={fadeUp} style={{ width: "50px", height: "2px", backgroundColor: "#C4A264", margin: "0 auto" }} />
+          <motion.div variants={fadeUp} className="mx-auto" style={{ width: "50px", height: "2px", backgroundColor: "#C4A264" }} />
         </motion.div>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "4rem",
-            alignItems: "start",
-          }}
-          className="grid-cols-1 md:grid-cols-2"
-        >
+        {/* Two columns — stacked on mobile */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
+
           {/* Flavors */}
           <motion.div
             variants={{ animate: { transition: { staggerChildren: 0.07 } } }}
@@ -111,10 +92,10 @@ export default function FlavorsSection() {
               variants={fadeUp}
               style={{
                 fontFamily: "var(--font-cormorant), Georgia, serif",
-                fontSize: "1.75rem",
+                fontSize: "clamp(1.5rem, 4vw, 1.75rem)",
                 fontWeight: 600,
                 color: "#3D1F1A",
-                marginBottom: "0.5rem",
+                marginBottom: "0.4rem",
               }}
             >
               Our Flavors
@@ -125,7 +106,7 @@ export default function FlavorsSection() {
                 fontFamily: "var(--font-dm-sans), sans-serif",
                 fontSize: "0.875rem",
                 color: "#7A3D30",
-                marginBottom: "1.75rem",
+                marginBottom: "1.5rem",
                 opacity: 0.85,
               }}
             >
@@ -133,7 +114,7 @@ export default function FlavorsSection() {
             </motion.p>
             <motion.div
               variants={stagger}
-              style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem" }}
+              className="flex flex-wrap gap-2.5"
             >
               {flavors.map((f) => (
                 <motion.span
@@ -142,8 +123,8 @@ export default function FlavorsSection() {
                   whileHover={{ scale: 1.05, y: -2 }}
                   style={{
                     display: "inline-block",
-                    padding: "0.5rem 1.25rem",
-                    backgroundColor: "rgba(250,246,241,0.8)",
+                    padding: "0.45rem 1.1rem",
+                    backgroundColor: "rgba(250,246,241,0.85)",
                     border: "1px solid rgba(196,154,138,0.3)",
                     borderRadius: "2rem",
                     fontFamily: "var(--font-dm-sans), sans-serif",
@@ -173,10 +154,10 @@ export default function FlavorsSection() {
               variants={fadeUp}
               style={{
                 fontFamily: "var(--font-cormorant), Georgia, serif",
-                fontSize: "1.75rem",
+                fontSize: "clamp(1.5rem, 4vw, 1.75rem)",
                 fontWeight: 600,
                 color: "#3D1F1A",
-                marginBottom: "0.5rem",
+                marginBottom: "0.4rem",
               }}
             >
               Perfect For
@@ -187,7 +168,7 @@ export default function FlavorsSection() {
                 fontFamily: "var(--font-dm-sans), sans-serif",
                 fontSize: "0.875rem",
                 color: "#7A3D30",
-                marginBottom: "1.75rem",
+                marginBottom: "1.5rem",
                 opacity: 0.85,
               }}
             >
@@ -195,35 +176,30 @@ export default function FlavorsSection() {
             </motion.p>
             <motion.div
               variants={stagger}
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "0.85rem",
-              }}
+              className="grid grid-cols-2 gap-2.5"
             >
               {occasions.map((o) => (
                 <motion.div
                   key={o.label}
                   variants={fadeUp}
                   whileHover={{ x: 4 }}
+                  className="flex items-center gap-2.5"
                   style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.75rem",
-                    padding: "0.85rem 1rem",
+                    padding: "0.75rem 0.875rem",
                     backgroundColor: "rgba(250,246,241,0.75)",
                     borderRadius: "0.875rem",
                     backdropFilter: "blur(8px)",
                     border: "1px solid rgba(250,246,241,0.5)",
                   }}
                 >
-                  <span style={{ fontSize: "1.2rem" }}>{o.emoji}</span>
+                  <span style={{ fontSize: "1.1rem", flexShrink: 0 }}>{o.emoji}</span>
                   <span
                     style={{
                       fontFamily: "var(--font-dm-sans), sans-serif",
-                      fontSize: "0.875rem",
+                      fontSize: "0.8rem",
                       color: "#3D1F1A",
                       fontWeight: 400,
+                      lineHeight: 1.3,
                     }}
                   >
                     {o.label}
@@ -232,6 +208,7 @@ export default function FlavorsSection() {
               ))}
             </motion.div>
           </motion.div>
+
         </div>
       </div>
     </section>

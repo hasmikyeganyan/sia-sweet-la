@@ -36,12 +36,10 @@ export default function WhyUsSection() {
   return (
     <section
       id="why-us"
-      style={{
-        backgroundColor: "#FAF6F1",
-        padding: "8rem 2rem",
-      }}
+      className="py-20 md:py-32"
+      style={{ backgroundColor: "#FAF6F1" }}
     >
-      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+      <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
         {/* Header */}
         <motion.div
           variants={{ animate: { transition: { staggerChildren: 0.12 } } }}
@@ -100,11 +98,7 @@ export default function WhyUsSection() {
           initial="initial"
           whileInView="animate"
           viewport={viewportConfig}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-            gap: "1.5rem",
-          }}
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5"
         >
           {reasons.map((r) => {
             const Icon = r.icon;
@@ -115,7 +109,7 @@ export default function WhyUsSection() {
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.3 }}
                 style={{
-                  padding: "2rem 1.5rem",
+                  padding: "1.5rem 1rem",
                   backgroundColor: "#FFFFFF",
                   borderRadius: "1.5rem",
                   border: "1px solid rgba(196,154,138,0.15)",

@@ -14,9 +14,9 @@ const InstagramIcon = () => (
 export default function InstagramCTASection() {
   return (
     <section
+      className="py-20 md:py-32 px-5 sm:px-8"
       style={{
         backgroundColor: "#3D1F1A",
-        padding: "8rem 2rem",
         position: "relative",
         overflow: "hidden",
         textAlign: "center",
@@ -50,7 +50,7 @@ export default function InstagramCTASection() {
         }}
       />
 
-      <div style={{ maxWidth: "700px", margin: "0 auto", position: "relative" }}>
+      <div className="max-w-[700px] mx-auto relative text-center">
         <motion.div
           variants={{ animate: { transition: { staggerChildren: 0.15 } } }}
           initial="initial"

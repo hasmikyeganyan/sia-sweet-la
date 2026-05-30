@@ -24,22 +24,13 @@ export default function Footer() {
 
   return (
     <footer
+      className="px-5 sm:px-8 pt-14 pb-8"
       style={{
         backgroundColor: "#3D1F1A",
         color: "#EDD5C8",
-        padding: "4rem 2rem 2rem",
       }}
     >
-      <div
-        style={{
-          maxWidth: "1100px",
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          gap: "3rem",
-          marginBottom: "3rem",
-        }}
-      >
+      <div className="max-w-[1100px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mb-10">
         {/* Brand */}
         <div>
           <p

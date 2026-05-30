@@ -37,29 +37,119 @@ const desserts = [
   },
 ];
 
+function DessertCard({ d }: { d: typeof desserts[0] }) {
+  return (
+    <motion.div
+      variants={fadeUp}
+      whileHover={{ y: -6, scale: 1.015 }}
+      transition={{ duration: 0.3 }}
+      style={{
+        backgroundColor: "#FAF6F1",
+        borderRadius: "1.5rem",
+        overflow: "hidden",
+        boxShadow: "0 6px 30px rgba(61,31,26,0.08)",
+        border: "1px solid rgba(196,154,138,0.15)",
+      }}
+    >
+      <div style={{ position: "relative", aspectRatio: "4/3", overflow: "hidden" }}>
+        <Image
+          src={d.image}
+          alt={d.title}
+          fill
+          style={{ objectFit: "cover", transition: "transform 0.5s ease" }}
+          className="hover:scale-105"
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: "0.75rem",
+            left: "0.75rem",
+            backgroundColor: "rgba(250,246,241,0.92)",
+            backdropFilter: "blur(8px)",
+            borderRadius: "2rem",
+            padding: "0.25rem 0.75rem",
+            fontFamily: "var(--font-dm-sans), sans-serif",
+            fontSize: "0.65rem",
+            fontWeight: 500,
+            letterSpacing: "0.08em",
+            color: "#C49A8A",
+            border: "1px solid rgba(196,154,138,0.3)",
+          }}
+        >
+          {d.tag}
+        </div>
+      </div>
+
+      <div style={{ padding: "1.25rem" }}>
+        <h3
+          style={{
+            fontFamily: "var(--font-cormorant), Georgia, serif",
+            fontSize: "1.25rem",
+            fontWeight: 600,
+            color: "#3D1F1A",
+            marginBottom: "0.5rem",
+          }}
+        >
+          {d.title}
+        </h3>
+        <p
+          style={{
+            fontFamily: "var(--font-dm-sans), sans-serif",
+            fontSize: "0.85rem",
+            lineHeight: 1.7,
+            color: "#2A2020",
+            opacity: 0.75,
+            marginBottom: "1rem",
+          }}
+        >
+          {d.description}
+        </p>
+        <a
+          href="https://www.instagram.com/sia.sweet_la/"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            fontFamily: "var(--font-dm-sans), sans-serif",
+            fontSize: "0.78rem",
+            fontWeight: 500,
+            color: "#C49A8A",
+            textDecoration: "none",
+            letterSpacing: "0.05em",
+            borderBottom: "1px solid rgba(196,154,138,0.4)",
+            paddingBottom: "1px",
+            transition: "color 0.2s ease",
+          }}
+          onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#7A3D30")}
+          onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#C49A8A")}
+        >
+          Order on Instagram →
+        </a>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function DessertsSection() {
   return (
     <section
       id="desserts"
-      style={{
-        backgroundColor: "#F5E6E0",
-        padding: "8rem 2rem",
-      }}
+      className="py-20 md:py-32"
+      style={{ backgroundColor: "#F5E6E0" }}
     >
-      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+      <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
         {/* Header */}
         <motion.div
           variants={{ animate: { transition: { staggerChildren: 0.12 } } }}
           initial="initial"
           whileInView="animate"
           viewport={viewportConfig}
-          style={{ textAlign: "center", marginBottom: "4rem" }}
+          className="text-center mb-12 md:mb-16"
         >
           <motion.p
             variants={fadeUp}
             style={{
               fontFamily: "var(--font-dm-sans), sans-serif",
-              fontSize: "0.75rem",
+              fontSize: "0.72rem",
               fontWeight: 500,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
@@ -73,7 +163,7 @@ export default function DessertsSection() {
             variants={fadeUp}
             style={{
               fontFamily: "var(--font-cormorant), Georgia, serif",
-              fontSize: "clamp(2.2rem, 4vw, 3.5rem)",
+              fontSize: "clamp(2rem, 6vw, 3.5rem)",
               fontWeight: 600,
               color: "#3D1F1A",
               marginBottom: "1rem",
@@ -81,131 +171,19 @@ export default function DessertsSection() {
           >
             Our Sweet <em style={{ fontStyle: "italic", color: "#C49A8A" }}>Creations</em>
           </motion.h2>
-          <motion.div variants={fadeUp} style={{ width: "50px", height: "2px", backgroundColor: "#C4A264", margin: "0 auto" }} />
+          <motion.div variants={fadeUp} className="mx-auto" style={{ width: "50px", height: "2px", backgroundColor: "#C4A264" }} />
         </motion.div>
 
-        {/* Cards grid */}
+        {/* Cards — 1 col mobile, 2 col sm, 3 col lg */}
         <motion.div
           variants={stagger}
           initial="initial"
           whileInView="animate"
           viewport={viewportConfig}
-          style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6"
         >
-          {[desserts.slice(0, 3), desserts.slice(3)].map((row, rowIdx) => (
-            <div
-              key={rowIdx}
-              style={{
-                display: "grid",
-                gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))`,
-                gap: "1.75rem",
-                ...(rowIdx === 1 && {
-                  maxWidth: `calc((100% - 1.75rem) / 3 * 2 + 1.75rem)`,
-                  margin: "0 auto",
-                }),
-              }}
-            >
-              {row.map((d) => (
-                <motion.div
-                  key={d.title}
-                  variants={fadeUp}
-                  whileHover={{ y: -6, scale: 1.015 }}
-                  transition={{ duration: 0.3 }}
-                  style={{
-                    backgroundColor: "#FAF6F1",
-                    borderRadius: "1.5rem",
-                    overflow: "hidden",
-                    boxShadow: "0 6px 30px rgba(61,31,26,0.08)",
-                    border: "1px solid rgba(196,154,138,0.15)",
-                    cursor: "pointer",
-                  }}
-                >
-                  {/* Image */}
-                  <div style={{ position: "relative", aspectRatio: "4/3", overflow: "hidden" }}>
-                    <Image
-                      src={d.image}
-                      alt={d.title}
-                      fill
-                      style={{ objectFit: "cover", transition: "transform 0.5s ease" }}
-                      className="hover:scale-105"
-                    />
-                    {/* Tag */}
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: "1rem",
-                        left: "1rem",
-                        backgroundColor: "rgba(250,246,241,0.92)",
-                        backdropFilter: "blur(8px)",
-                        borderRadius: "2rem",
-                        padding: "0.3rem 0.85rem",
-                        fontFamily: "var(--font-dm-sans), sans-serif",
-                        fontSize: "0.7rem",
-                        fontWeight: 500,
-                        letterSpacing: "0.08em",
-                        color: "#C49A8A",
-                        border: "1px solid rgba(196,154,138,0.3)",
-                      }}
-                    >
-                      {d.tag}
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div style={{ padding: "1.5rem" }}>
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-cormorant), Georgia, serif",
-                        fontSize: "1.35rem",
-                        fontWeight: 600,
-                        color: "#3D1F1A",
-                        marginBottom: "0.6rem",
-                      }}
-                    >
-                      {d.title}
-                    </h3>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-dm-sans), sans-serif",
-                        fontSize: "0.875rem",
-                        lineHeight: 1.7,
-                        color: "#2A2020",
-                        opacity: 0.75,
-                        marginBottom: "1.25rem",
-                      }}
-                    >
-                      {d.description}
-                    </p>
-                    <a
-                      href="https://www.instagram.com/sia.sweet_la/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        fontFamily: "var(--font-dm-sans), sans-serif",
-                        fontSize: "0.8rem",
-                        fontWeight: 500,
-                        color: "#C49A8A",
-                        textDecoration: "none",
-                        letterSpacing: "0.05em",
-                        borderBottom: "1px solid rgba(196,154,138,0.4)",
-                        paddingBottom: "1px",
-                        transition: "color 0.2s ease, border-color 0.2s ease",
-                      }}
-                      onMouseEnter={(e) => {
-                        (e.currentTarget as HTMLAnchorElement).style.color = "#7A3D30";
-                        (e.currentTarget as HTMLAnchorElement).style.borderColor = "#7A3D30";
-                      }}
-                      onMouseLeave={(e) => {
-                        (e.currentTarget as HTMLAnchorElement).style.color = "#C49A8A";
-                        (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(196,154,138,0.4)";
-                      }}
-                    >
-                      Order on Instagram →
-                    </a>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+          {desserts.map((d) => (
+            <DessertCard key={d.title} d={d} />
           ))}
         </motion.div>
       </div>

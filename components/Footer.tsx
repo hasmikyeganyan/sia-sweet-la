@@ -165,6 +165,43 @@ export default function Footer() {
 
       {/* Divider */}
       <div style={{ borderTop: "1px solid rgba(196, 154, 138, 0.2)", paddingTop: "1.5rem", textAlign: "center" }}>
+        {/* Listed on Hayashat button */}
+        <div style={{ marginBottom: "1.25rem" }}>
+          <a
+            href="https://hayashat.com/business/sia-sweets-biz-14030"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              padding: "0.55rem 1.25rem",
+              border: "1px solid rgba(196,162,100,0.4)",
+              borderRadius: "2rem",
+              fontFamily: "var(--font-dm-sans), sans-serif",
+              fontSize: "0.78rem",
+              fontWeight: 500,
+              color: "#C4A264",
+              textDecoration: "none",
+              letterSpacing: "0.05em",
+              transition: "border-color 0.2s ease, background-color 0.2s ease",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = "#C4A264";
+              (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "rgba(196,162,100,0.08)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(196,162,100,0.4)";
+              (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "transparent";
+            }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="10" />
+            </svg>
+            Listed on Hayashat
+          </a>
+        </div>
+
         <p
           style={{
             fontFamily: "var(--font-dm-sans), sans-serif",

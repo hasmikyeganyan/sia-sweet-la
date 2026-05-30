@@ -173,7 +173,8 @@ export default function Footer() {
             opacity: 0.7,
           }}
         >
-          © {new Date().getFullYear()} Sia Sweet LA. Made with love in Los Angeles. · Made by <span style={{ color: "#C4A264" }}>hayashat</span>
+          © {new Date().getFullYear()} Sia Sweet LA. Made with love in Los Angeles. · Made by{" "}
+          <a href="https://hayashat.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#C4A264", textDecoration: "none" }}>hayashat</a>
         </p>
       </div>
     </footer>
